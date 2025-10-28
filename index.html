@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Designer Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <nav class="top-nav">
+      <div class="nav-logo">NFT Designer Pro</div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="home">Home</button>
+        <button class="nav-tab" data-tab="create">Create</button>
+        <button class="nav-tab" data-tab="howto">How To</button>
+      </div>
+    </nav>
+
+    <div id="home-screen" class="screen active">
+      <div class="home-content">
+        <h1>NFT Designer Pro</h1>
+        <p>D.I.Y. NFT Collection Generation Tool</p>
+        <button id="start-create-btn" class="primary-btn">Create Collection</button>
+      </div>
+    </div>
+
+    <div id="create-screen" class="screen">
+      <div class="create-container">
+        <div class="preview-section">
+          <div class="canvas-container">
+            <h3>Canvas Preview</h3>
+            <canvas id="preview-canvas"></canvas>
+          </div>
+          <div class="metadata-container">
+            <h3>Metadata Preview (NFT #1)</h3>
+            <pre id="metadata-preview"></pre>
+          </div>
+        </div>
+
+        <div class="layer-section">
+          <h3>Layer Management</h3>
+          <div id="layer-list"></div>
+          <button id="add-layer-btn" class="secondary-btn">+ Add Layer</button>
+          
+          <div class="oneofone-section">
+            <label class="oneofone-checkbox">
+              <input type="checkbox" id="enable-oneofone">
+              <span>Create 1/1s (optional)</span>
+            </label>
+            <div id="oneofone-count-container" style="display: none;">
+              <label>
+                <span>How many 1/1s? (1-25)</span>
+                <input type="number" id="oneofone-count" min="1" max="25" value="1">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button id="next-config-btn" class="primary-btn">Next: Configure Metadata & Generate</button>
+      </div>
+    </div>
+
+    <div id="oneofone-screen" class="screen">
+      <div class="oneofone-container">
+        <h2>1/1 Builder</h2>
+        <p class="oneofone-instructions">Drag individual PNG files to create unique 1/1 NFTs. These will be NFT #1-<span id="oneofone-total">0</span> in your collection.</p>
+        
+        <div id="oneofone-list"></div>
+        
+        <button id="next-config-from-oneofone-btn" class="primary-btn">Next: Configure Metadata & Generate</button>
+      </div>
+    </div>
+
+    <div id="config-screen" class="screen">
+      <div class="config-metadata-top">
+        <h3>Metadata Preview (NFT #1)</h3>
+        <pre id="config-metadata-preview"></pre>
+      </div>
+      
+      <div class="config-container">
+        <h2>Collection Configuration</h2>
+        <form id="config-form">
+          <div class="form-section">
+            <h3>Project Details</h3>
+            <label>
+              <span>Project Name (optional)</span>
+              <input type="text" id="project-name" placeholder="My NFT Project">
+            </label>
+            <label>
+              <span>Collection Name *</span>
+              <input type="text" id="collection-name" placeholder="Season 1" required>
+            </label>
+            <label>
+              <span>Total Supply * (max 10,000)</span>
+              <input type="number" id="total-supply" min="1" max="10000" placeholder="1000" required>
+            </label>
+            <label>
+              <span>Description *</span>
+              <textarea id="description" placeholder="Collection description" required></textarea>
+            </label>
+            <label>
+              <span>Creator Name *</span>
+              <input type="text" id="creator-name" placeholder="Your name" required>
+            </label>
+          </div>
+
+          <div class="form-section">
+            <h3>Social Links</h3>
+            <label>
+              <span>Twitter (optional)</span>
+              <input type="url" id="twitter" placeholder="https://twitter.com/...">
+            </label>
+            <label>
+              <span>Discord (optional)</span>
+              <input type="url" id="discord" placeholder="https://discord.gg/...">
+            </label>
+            <label>
+              <span>Website (optional)</span>
+              <input type="url" id="website" placeholder="https://...">
+            </label>
+            <label>
+              <span>Additional Social</span>
+              <select id="additional-social">
+                <option value="none">None</option>
+                <option value="instagram">Instagram</option>
+                <option value="telegram">Telegram</option>
+                <option value="youtube">YouTube</option>
+                <option value="medium">Medium</option>
+                <option value="reddit">Reddit</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <div id="additional-social-fields"></div>
+          </div>
+
+          <div class="form-section">
+            <h3>Royalties</h3>
+            <label>
+              <span>Royalty Address *</span>
+              <input type="text" id="royalty-address" placeholder="addr1..." required>
+            </label>
+            <label>
+              <span>Royalty Percentage * (0-100)</span>
+              <input type="number" id="royalty-percentage" min="0" max="100" placeholder="5" required>
+            </label>
+          </div>
+
+          <button type="submit" class="primary-btn">Generate Collection</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="complete-screen" class="screen">
+      <div class="complete-container">
+        <div id="generating-status" class="generating-status">
+          <h2>Generating Collection...</h2>
+          <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <p id="progress-text">0%</p>
+        </div>
+
+        <div id="complete-status" class="complete-status" style="display: none;">
+          <div class="checkmark-container">
+            <h2>Collection Generated!</h2>
+          </div>
+          <p id="generation-stats"></p>
+          <div class="download-buttons">
+            <button id="download-metadata-btn" class="primary-btn">Download metadata.json</button>
+            <button id="download-images-btn" class="primary-btn">Download images.zip</button>
+            <button id="download-rarity-btn" class="primary-btn">Download rarity-report.json</button>
+          </div>
+          <div class="action-buttons">
+            <button id="regenerate-btn" class="secondary-btn">Regenerate</button>
+            <button id="return-home-btn" class="secondary-btn">Return Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="howto-screen" class="screen">
+      <div class="howto-content">
+        <h2>How To Use NFT Designer Pro</h2>
+        <div class="instruction-section">
+          <h3>Step 1: Naming Conventions</h3>
+          <p><strong>Rarity System:</strong> Use number# prefix to set rarity (e.g., 1#Blue.png, 450#Red.png)</p>
+          <p><strong>Rarity Tiers:</strong></p>
+          <ul>
+            <li>1-15: Mythical (1.5%)</li>
+            <li>16-55: Legendary (4.0%)</li>
+            <li>56-130: Epic (7.5%)</li>
+            <li>131-275: Rare (14.5%)</li>
+            <li>276-550: Uncommon (27.5%)</li>
+            <li>551-1000: Common (45.0%)</li>
+          </ul>
+          <p><strong>Unnumbered files:</strong> Treated as common tier, sorted alphabetically</p>
+          <p><strong>File format:</strong> PNG only, organized into folders by trait category</p>
+        </div>
+        <div class="instruction-section">
+          <h3>Step 2: Prepare Your Layers</h3>
+          <p>Organize your trait images into folders. Each folder represents a layer (e.g., Eyes, Body, Background).</p>
+          <p>Example structure:</p>
+          <ul>
+            <li>Eyes/ → 1#Blue.png, 15#Green.png, 800#Brown.png</li>
+            <li>Body/ → 5#Athletic.png, 200#Casual.png</li>
+            <li>Background/ → 10#Space.png, Yellow.png</li>
+          </ul>
+        </div>
+        <div class="instruction-section">
+          <h3>Step 3: Add Layers</h3>
+          <p>Drag and drop folders into layer slots. Use the hamburger icon (≡) to reorder layers.</p>
+          <p><strong>Name checkbox:</strong> Include this trait in the NFT filename (number# prefix removed from name)</p>
+          <p><strong>Hide checkbox:</strong> Exclude from visual rendering but still included in metadata</p>
+        </div>
+        <div class="instruction-section">
+          <h3>Step 4: Create 1/1s (Optional)</h3>
+          <p>Check "Create 1/1s" to manually build unique NFTs by dragging individual PNG files. 1/1s will be NFT #1-N and automatically ranked highest.</p>
+        </div>
+        <div class="instruction-section">
+          <h3>Step 5: Configure Collection</h3>
+          <p>Fill in project details, social links, and royalty information.</p>
+          <p>All fields marked with * are required.</p>
+        </div>
+        <div class="instruction-section">
+          <h3>Step 6: Generate & Download</h3>
+          <p>Click Generate to create your collection. Three files will be available for download:</p>
+          <ul>
+            <li><strong>metadata.json</strong> - Collection metadata for minting</li>
+            <li><strong>images.zip</strong> - All generated NFT images</li>
+            <li><strong>rarity-report.json</strong> - Rarity rankings and statistics</li>
+          </ul>
+          <p>Use these files with your preferred minting service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
